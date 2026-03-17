@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8">
+        <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="dashboard.css">
+        <title>Dashboard – A1 Klinik</title>
+    </head>
+    <body>
+        <div class="dashboard_header">
+            <h1>🏥 A1 Kliniken Berlin</h1>
+            <div class="dashboard_user">
+                <span id="welcome_text"></span>
+                <button onclick="logout()">Abmelden</button>
+            </div>
+        </div>
+
+        <div class="dashboard_content">
+            <div class="stats">
+                <div class="stat_box">
+                    <h3 id="total">0</h3>
+                    <p>Termine gesamt</p>
+                </div>
+                <div class="stat_box offen">
+                    <h3 id="count_offen">0</h3>
+                    <p>Offen</p>
+                </div>
+                <div class="stat_box bestaetigt">
+                    <h3 id="count_bestaetigt">0</h3>
+                    <p>Bestätigt</p>
+                </div>
+                <div class="stat_box abgesagt">
+                    <h3 id="count_abgesagt">0</h3>
+                    <p>Abgesagt</p>
+                </div>
+            </div>
+
+            <h2>📅 Gebuchte Termine</h2>
+            <table id="termine_tabelle">
+                <thead>
+                    <tr>
+                        <th>Patient</th>
+                        <th>Email</th>
+                        <th>Telefon</th>
+                        <th>Datum</th>
+                        <th>Uhrzeit</th>
+                        <th>Grund</th>
+                        <th>Status</th>
+                        <th>Aktion</th>
+                    </tr>
+                </thead>
+                <tbody id="termine_body">
+                    <tr><td colspan="8">Lade Termine...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <script>
+            const token = localStorage.getItem('token');
+            const name = localStorage.getItem('name');
+
+            if (!token) {
+                alert('Bitte erst einloggen!');
+                window.location.href = 'index.html';
+            }
+
+            document.getElementById('welcome_text').innerText = `👨‍⚕️ ${name}`;
+
+            async function ladeTermine() {
+                try {
+                    const response = await fetch('http://localhost:3000/api/termine', {
+                        headers: { 'Authorization': `Bearer ${token}` }
+                    });
+
+                    const termine = await response.json();
+
+                    // Stats
+                    document.getElementById('total').innerText = termine.length;
+                    document.getElementById('count_offen').innerText = termine.filter(t => t.status === 'offen').length;
+                    document.getElementById('count_bestaetigt').innerText = termine.filter(t => t.status === 'bestaetigt').length;
+                    document.getElementById('count_abgesagt').innerText = termine.filter(t => t.status === 'abgesagt').length;
+
+                    const tbody = document.getElementById('termine_body');
+
+                    if (termine.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="8">Keine Termine vorhanden.</td></tr>';
+                        return;
+                    }
+
+                    tbody.innerHTML = termine.map(t => `
+                        <tr>
+                            <td>${t.vorname ?? '-'} ${t.nachname ?? ''}</td>
+                            <td>${t.patient_email ?? '-'}</td>
+                            <td>${t.telefon ?? '-'}</td>
+                            <td>${t.datum}</td>
+                            <td>${t.uhrzeit}</td>
+                            <td>${t.grund}</td>
+                            <td>
+                                <select onchange="statusAendern(${t.id}, this.value)">
+                                    <option value="offen" ${t.status === 'offen' ? 'selected' : ''}>Offen</option>
+                                    <option value="bestaetigt" ${t.status === 'bestaetigt' ? 'selected' : ''}>Bestätigt</option>
+                                    <option value="abgesagt" ${t.status === 'abgesagt' ? 'selected' : ''}>Abgesagt</option>
+                                </select>
+                            </td>
+                            <td><button onclick="loescheTermin(${t.id})">🗑️</button></td>
+                        </tr>
+                    `).join('');
+                } catch (err) {
+                    document.getElementById('termine_body').innerHTML =
+                        '<tr><td colspan="8">❌ Fehler beim Laden</td></tr>';
+                }
+            }
+
+            async function statusAendern(id, status) {
+                await fetch(`http://localhost:3000/api/termine/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ status })
+                });
+                ladeTermine();
+            }
+
+            async function loescheTermin(id) {
+                if (!confirm('Termin wirklich löschen?')) return;
+                await fetch(`http://localhost:3000/api/termine/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                ladeTermine();
+            }
+
+            function logout() {
+                localStorage.removeItem('token');
+                localStorage.removeItem('name');
+                window.location.href = 'index.html';
+            }
+
+            ladeTermine();
+        </script>
+    </body>
+</html>

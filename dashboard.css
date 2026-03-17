@@ -1,0 +1,118 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Funnel Sans', sans-serif;
+    background: #f0f6fc;
+    color: #1a1a2e;
+}
+
+.dashboard_header {
+    background: #1a56db;
+    color: white;
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+.dashboard_header h1 { font-size: 20px; }
+
+.dashboard_user {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 15px;
+}
+
+.dashboard_user button {
+    background: white;
+    color: #1a56db;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.dashboard_content { padding: 40px; }
+
+.stats {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.stat_box {
+    background: white;
+    border-radius: 12px;
+    padding: 24px 32px;
+    flex: 1;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border-top: 4px solid #1a56db;
+}
+
+.stat_box.offen { border-top-color: #d97706; }
+.stat_box.bestaetigt { border-top-color: #059669; }
+.stat_box.abgesagt { border-top-color: #dc2626; }
+
+.stat_box h3 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.stat_box p {
+    color: #888;
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+h2 { margin-bottom: 20px; font-size: 22px; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+thead { background: #1a56db; color: white; }
+
+th, td {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 14px;
+    border-bottom: 1px solid #e8f0fe;
+}
+
+tr:hover { background: #f8faff; }
+
+select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #e8f0fe;
+    font-family: 'Funnel Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+td button {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+td button:hover {
+    background: #dc2626;
+    color: white;
+}

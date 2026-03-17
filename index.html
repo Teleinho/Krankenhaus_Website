@@ -1,0 +1,250 @@
+<!DOCTYPE html> 
+<html lang="de">
+    <head>
+        <meta charset="UTF-8"> 
+        <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" type="images/jpg" href="website_logo.png">
+        <title>A1-Klinik Berlin</title>
+    </head>
+    <body>   
+        <div class="header">
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+                <div class="dropdown" id="dropdown">
+                    <a href="#" onclick="openModal('modal_aerzte')">Login Ärzte</a>
+                    <a href="#" onclick="openModal('modal_pflege')">Login Pflegepersonal</a>
+                    <div class="divider"></div>
+                    <a href="#" onclick="openModal('modal_zeiten')">Öffnungszeiten</a>
+                </div>
+            </div>
+
+            <img id="header_logo" src="header_logo.png" alt="Logo">
+
+            <nav class="header_nav">
+                <a href="#" onclick="openModal('modal_ueberuns')">Über uns</a>
+                <a href="#" onclick="openModal('modal_termin')">Termin buchen</a>
+                <a href="#" class="nav_highlight" onclick="openModal('modal_arzt')">Dein Online-Arzt</a>
+            </nav>
+        </div>
+
+        <div class="hauptmenu">
+            <img id="arztfoto" src="arztfoto.png" alt="arzt">
+            <div class="hauptmenu_text">
+                <h1>A1 Kliniken Berlin</h1>
+                <p>Sehr geehrte Patientin, sehr geehrter Patient,
+willkommen in der A1 Klinik Berlin. Wir sind Ihr verlässlicher Partner für medizinische Versorgung in Berlin und Umgebung. Mit einem erfahrenen Team aus Ärzten und Pflegepersonal stehen wir für eine hochwertige und einfühlsame Betreuung – von der ersten Diagnose bis zur vollständigen Genesung.
+Unsere moderne Ausstattung und ein breites Spektrum an medizinischen Fachbereichen ermöglichen es uns, Ihnen die bestmögliche Behandlung zu bieten. Dabei steht das Wohlbefinden jedes einzelnen Patienten stets im Mittelpunkt unseres Handelns.
+Wir freuen uns, Sie in unserer Klinik begrüßen zu dürfen.</p>
+            </div>
+            <img id="erstehilfe" src="firstaid.png" alt="erste">
+        </div>
+
+        <div class="kontakt">
+            <h2>Kontakt und Anreise</h2>
+            <p>A1 Kliniken Berlin Köpenick</p>
+            <p>Sterndamm 61-2</p>
+            <p>Haupteingang (Eingang Nord): Sterndamm</p>
+            <p>12487 Berlin</p>
+            <a href="https://www.google.com/maps?q=Sterndamm+61,+12487+Berlin" target="_blank">Route mit Google Maps planen ↗</a>
+        </div>
+
+        <div class="end">
+            <div class="end_left">
+                <img id="steto" src="stetoskop.png" alt="stetosk">
+                <p id="krank">Elektronische Krankschreibung</p>
+            </div>
+            <div class="end_right">
+                <img id="lizenz" src="lizenz.png" alt="Lizenz">
+                <p>© 2025 A1 Kliniken Berlin. Alle Rechte vorbehalten.</p>
+                <p>Datenschutz · Impressum · Nutzungsbedingungen</p>
+            </div>
+        </div>
+
+        <!-- Über uns -->
+        <div class="modal" id="modal_ueberuns">
+            <div class="modal_box">
+                <button class="modal_close" onclick="closeModal('modal_ueberuns')">✕</button>
+                <h2>Über uns</h2>
+                <p>Die A1 Kliniken Berlin sind ein modernes Krankenhaus im Herzen von Köpenick. Wir bieten umfassende medizinische Versorgung mit über 100 Jahren Erfahrung.</p>
+            </div>
+        </div>
+        
+<!-- Termin buchen -->
+<div class="modal" id="modal_termin">
+    <div class="modal_box">
+        <button class="modal_close" onclick="closeModal('modal_termin')">✕</button>
+            <h2>Termin buchen</h2>
+                <input id="termin_vorname" type="text" placeholder="Vorname" class="modal_input">
+                <input id="termin_nachname" type="text" placeholder="Nachname" class="modal_input">
+                <input id="termin_email" type="email" placeholder="Email" class="modal_input">
+                <input id="termin_telefon" type="text" placeholder="Telefon" class="modal_input">
+                <input id="termin_datum" type="date" class="modal_input">
+                <input id="termin_uhrzeit" type="time" class="modal_input">
+                <input id="termin_grund" type="text" placeholder="Grund des Termins" class="modal_input">
+                <p id="error_termin" style="color:red; margin:0; font-size:13px;"></p>
+                <button class="modal_btn" onclick="terminBuchen()">Termin buchen</button>
+        </div>
+    </div>
+
+        <!-- Online Arzt -->
+        <div class="modal" id="modal_arzt">
+            <div class="modal_box">
+                <button class="modal_close" onclick="closeModal('modal_arzt')">✕</button>
+                <h2>Dein Online-Arzt</h2>
+                <p>Sprechen Sie bequem von zu Hause mit einem unserer Ärzte per Videochat.</p>
+                <button class="modal_btn">Videochat starten</button>
+            </div>
+        </div>
+
+        <!-- login Ärzte -->
+        <div class="modal" id="modal_aerzte">
+            <div class="modal_box">
+                <button class="modal_close" onclick="closeModal('modal_aerzte')">✕</button>
+                <h2>Login Ärzte</h2>
+                <input id="input_aerzte_email" type="text" placeholder="Email" class="modal_input">
+                <input id="input_aerzte_passwort" type="password" placeholder="Passwort" class="modal_input">
+                <p id="error_aerzte" style="color:red; margin:0; font-size:13px;"></p>
+                <button class="modal_btn" onclick="loginAerzte()">Einloggen</button>
+            </div>
+        </div>
+
+        <!-- login Pflegepersonal -->
+        <div class="modal" id="modal_pflege">
+            <div class="modal_box">
+                <button class="modal_close" onclick="closeModal('modal_pflege')">✕</button>
+                <h2>Login Pflegepersonal</h2>
+                <input id="input_pflege_email" type="text" placeholder="Email" class="modal_input">
+                <input id="input_pflege_passwort" type="password" placeholder="Passwort" class="modal_input">
+                <p id="error_pflege" style="color:red; margin:0; font-size:13px;"></p>
+                <button class="modal_btn" onclick="loginPflege()">Einloggen</button>
+            </div>
+        </div>
+
+        <!-- Öffnungszeiten -->
+        <div class="modal" id="modal_zeiten">
+            <div class="modal_box">
+                <button class="modal_close" onclick="closeModal('modal_zeiten')">✕</button>
+                <h2>Öffnungszeiten</h2>
+                <p>🕐 Montag – Freitag: 08:00 – 18:00 Uhr</p>
+                <p>🕐 Samstag: 09:00 – 14:00 Uhr</p>
+                <p>🚨 Notaufnahme: 24/7 geöffnet</p>
+            </div>
+        </div>
+
+        <script>
+            function toggleMenu() {
+                const dropdown = document.getElementById('dropdown');
+                dropdown.classList.toggle('open');
+            }
+
+            document.addEventListener('click', function(e) {
+                const hamburger = document.getElementById('hamburger');
+                if (!hamburger.contains(e.target)) {
+                    document.getElementById('dropdown').classList.remove('open');
+                }
+            });
+
+            // ── modal öffnen/schließen ──
+            function openModal(id) {
+                document.getElementById(id).classList.add('active');
+                document.getElementById('dropdown').classList.remove('open');
+            }
+
+            function closeModal(id) {
+                document.getElementById(id).classList.remove('active');
+            }
+
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) modal.classList.remove('active');
+                });
+            });
+
+            // ── login Ärzte ──
+            async function loginAerzte() {
+                const email = document.getElementById('input_aerzte_email').value;
+                const passwort = document.getElementById('input_aerzte_passwort').value;
+
+                try {
+                    const response = await fetch('http://localhost:3000/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, passwort })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.token) {
+                        localStorage.setItem('token', data.token);
+                        localStorage.setItem('name' , data.name);
+                        window.location.href = 'dashboard.html';
+                    } else {
+                        document.getElementById('error_aerzte').innerText = '❌ Ungültige Zugangsdaten';
+                    }
+                } catch (err) {
+                    document.getElementById('error_aerzte').innerText = '❌ Server nicht erreichbar';
+                }
+            }
+
+            // ── login Pflegepersonal ──
+            async function loginPflege() {
+                const email = document.getElementById('input_pflege_email').value;
+                const passwort = document.getElementById('input_pflege_passwort').value;
+
+                try {
+                    const response = await fetch('http://localhost:3000/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, passwort })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.token) {
+                        localStorage.setItem('token', data.token);
+                        alert(`✅ Willkommen, ${data.name}!`);
+                        closeModal('modal_pflege');
+                    } else {
+                        document.getElementById('error_pflege').innerText = '❌ Ungültige Zugangsdaten';
+                    }
+                } catch (err) {
+                    document.getElementById('error_pflege').innerText = '❌ Server nicht erreichbar';
+                }
+            }
+
+            // ── Termin buchen ──
+            async function terminBuchen() {
+            const vorname = document.getElementById('termin_vorname').value;
+            const nachname = document.getElementById('termin_nachname').value;
+            const email = document.getElementById('termin_email').value;
+            const telefon = document.getElementById('termin_telefon').value;
+            const datum = document.getElementById('termin_datum').value;
+            const uhrzeit = document.getElementById('termin_uhrzeit').value;
+            const grund = document.getElementById('termin_grund').value;
+
+            if (!vorname || !nachname || !email || !datum || !uhrzeit || !grund) {
+                document.getElementById('error_termin').innerText = '❌ Bitte alle Felder ausfüllen!';
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:3000/api/termine', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ vorname, nachname, email, telefon, datum, uhrzeit, grund })
+                });
+
+                const data = await response.json();
+                alert('✅ Termin erfolgreich gebucht!');
+                closeModal('modal_termin');
+            } catch (err) {
+                document.getElementById('error_termin').innerText = '❌ Server nicht erreichbar!';
+            }
+        }
+
+        </script>
+    </body>              
+</html>
